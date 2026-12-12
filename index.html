@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FreshEye · ตาเฝ้าของเหลือทิ้งในครัว</title>
+<meta name="claude:search" content="FreshEye เป็นเว็บเดโมสำหรับร้านอาหารและคาเฟ่ แสดงเงินที่ทิ้งไปกับวัตถุดิบหมดอายุ ทำนายยอดขายรายเมนูเพื่อคำนวณปริมาณสั่งของ และแนะนำเมนูกับส่วนลดเพื่อระบายของใกล้หมดอายุ ใช้ข้อมูลจำลอง โทนชมพูพาสเทลกับกากี มินิมอล อ่านง่าย">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf0f0;--card:#fffaf8;--ink:#5a4a2f;--mute:#85765a;--pink:#b84a69;--soft:#f3c9d3;--khaki:#c8b68a;--line:#eadfce;--ok:#4f8a62;--warn:#a8761c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Anuphan,"Noto Sans Thai",sans-serif}
+h1,h2,b,button,label,.big,.bin{font-family:Anuphan,"Noto Sans Thai",sans-serif}
+h1,h2{margin:0;line-height:1.4}
+main{max-width:820px;margin:0 auto;padding:28px 16px 64px}
+header{text-align:center;margin-bottom:28px}
+header h1{font-size:34px;font-weight:700;color:var(--pink)}
+header p{margin:0;color:var(--mute)}
+section{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--khaki);border-radius:16px;padding:28px 24px;margin-bottom:28px}
+h2{font-size:22px;font-weight:700;margin-bottom:2px}
+.lead{margin:0 0 20px;color:var(--mute);font-size:15px}
+.center{text-align:center}
+.bin{font-size:clamp(46px,13vw,76px);font-weight:700;color:var(--pink);font-variant-numeric:tabular-nums;line-height:1.3}
+.sub{font-size:14px;color:var(--mute)}
+.sw{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px}
+button{font-size:16px;font-weight:600;cursor:pointer}
+.tog{border:2px solid var(--pink);background:transparent;color:var(--pink);border-radius:99px;padding:8px 22px}
+.tog[aria-pressed="true"]{background:var(--pink);color:#fff}
+.saved{color:var(--ok);font-weight:600;min-height:1.8em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+.stat{background:var(--bg);border-radius:12px;padding:12px 16px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--pink)}
+.stat span{font-size:14px;color:var(--mute)}
+.bar{margin-bottom:16px}
+.bt{display:flex;justify-content:space-between;gap:8px;font-size:17px;margin-bottom:4px}
+.bt b{color:var(--ink)}
+.track{height:26px;background:var(--line);border-radius:13px;overflow:hidden}
+.fill{height:100%;background:var(--pink);border-radius:13px}
+.bar:first-child .fill{background:var(--pink)}
+.bar:not(:first-child) .fill{background:#e3a0b3}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:16px}
+label{display:block;font-size:14px;color:var(--mute);font-weight:600}
+select,input[type=number]{width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--khaki);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+select:focus-visible,input:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--soft);outline-offset:2px;border-color:var(--pink)}
+.out{background:var(--bg);border-radius:12px;padding:16px 18px}
+.big{font-size:30px;font-weight:700;color:var(--pink)}
+.chip{display:inline-block;border-radius:99px;padding:0 14px;font-weight:600;font-size:14px;color:#fff}
+.g{background:var(--ok)}.y{background:var(--warn)}.rd{background:var(--pink)}
+textarea{width:100%;min-height:110px;margin-top:12px;padding:12px;border:1px solid var(--khaki);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:99px;padding:10px 24px;margin-top:10px}
+.note{font-size:14px;color:var(--mute);margin-top:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>FreshEye</h1>
+  <p>ตาเฝ้าของเหลือทิ้งในครัว</p>
+</header>
+
+<section class="center">
+  <h2>เงินที่ทิ้งไปตั้งแต่เปิดหน้านี้</h2>
+  <p class="lead">ร้านตัวอย่างทิ้งวัตถุดิบหมดอายุไปเท่านี้แล้ว</p>
+  <div class="bin" id="bin">฿0.00</div>
+  <div class="sub">เร่งเวลา 60 เท่า: 1 วินาทีบนหน้าจอ = 1 นาทีในร้านจริง (ข้อมูลจำลอง)</div>
+  <div class="sw">
+    <button class="tog" id="tog" aria-pressed="false">เปิด FreshEye</button>
+    <span class="saved" id="saved"></span>
+  </div>
+</section>
+
+<section>
+  <h2>วัตถุดิบที่ทิ้งมากที่สุด</h2>
+  <p class="lead">สรุปเดือนนี้ เรียงจากทิ้งมากไปน้อย แท่งยาว = ทิ้งมาก</p>
+  <div class="stats">
+    <div class="stat"><b>฿18,400</b><span>ทิ้งต่อเดือน</span></div>
+    <div class="stat"><b>8.0%</b><span>ของยอดขาย ฿230,000</span></div>
+    <div class="stat"><b>−30%</b><span>เป้าหมายเมื่อใช้ FreshEye</span></div>
+  </div>
+  <div id="bars"></div>
+</section>
+
+<section>
+  <h2>พรุ่งนี้ควรสั่งของเท่าไหร่</h2>
+  <p class="lead">เลือกเมนูกับวัน ระบบประเมินยอดขายแล้วแปลงเป็นปริมาณวัตถุดิบ</p>
+  <div class="form">
+    <label>เมนู<select id="fm"></select></label>
+    <label>วัน<select id="fd"><option value="0.9">จันทร์</option><option value="0.85">อังคาร</option><option value="0.9">พุธ</option><option value="0.95">พฤหัสบดี</option><option value="1.2">ศุกร์</option><option value="1.4">เสาร์</option><option value="1.3">อาทิตย์</option></select></label>
+    <label>สภาพอากาศ<select id="fr"><option value="1">ไม่ฝน</option><option value="0.85">ฝนตก</option></select></label>
+    <label>วันหยุดยาว<select id="fh"><option value="1">ไม่ใช่</option><option value="1.15">ใช่</option></select></label>
+  </div>
+  <div class="out" id="fo"></div>
+  <p class="note">ตัวเลขนี้คำนวณจากสัมประสิทธิ์ตัวอย่าง เมื่อเทรนโมเดลจริงใน Colab แล้ว ให้แทนค่าด้วยไฟล์ JSON จากโมเดล</p>
+</section>
+
+<section>
+  <h2>ของใกล้หมดอายุ ทำอะไรดี</h2>
+  <p class="lead">ใส่วัตถุดิบที่เหลือ ระบบแนะนำเมนู ส่วนลดที่ยังไม่ขาดทุน และข้อความโพสต์ขาย</p>
+  <div class="form">
+    <label>วัตถุดิบ<select id="ri"></select></label>
+    <label>ปริมาณ (กก.)<input type="number" id="rq" value="3" min="0.5" step="0.5"></label>
+    <label>ต้นทุน (บาท/กก.)<input type="number" id="rc" value="120" min="1"></label>
+    <label>หมดอายุในอีก (วัน)<input type="number" id="rd" value="1" min="0" max="7"></label>
+  </div>
+  <div class="out" id="ro"></div>
+  <textarea id="rt" readonly aria-label="ข้อความโพสต์"></textarea>
+  <button class="btn" id="cp">คัดลอกข้อความ</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("th-TH",{maximumFractionDigits:0});
+const waste=[["ผักสลัด",4800],["นมสด",3900],["หมูสไลซ์",3600],["กุ้ง",3300],["ขนมปัง",2800]];
+const menus={"ผัดกะเพราหมู":{base:80,ing:"หมูสับ",g:120},"ต้มยำกุ้ง":{base:45,ing:"กุ้ง",g:150},"สลัดผักรวม":{base:30,ing:"ผักสลัด",g:100},"ข้าวมันไก่":{base:60,ing:"เนื้อไก่",g:180}};
+const rescue={"ผักสลัด":[["ผัดผักรวมมิตร",79],["ซุปผักโรลแร็พ",69]],"นมสด":[["ชาเย็นนมสด",45],["พุดดิ้งนมสด",59]],"หมูสไลซ์":[["หมูผัดกระเทียม",89],["ชาบูเซ็ตเล็ก",129]],"กุ้ง":[["ต้มยำกุ้งถ้วย",99],["กุ้งอบวุ้นเส้น",149]],"ขนมปัง":[["ขนมปังปิ้งนมข้น",39],["แซนด์วิชแฮมชีส",65]]};
+const RATE=18400/(30*12*3600)*60;let on=false,total=0,saved=0,last=performance.now();
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const money=n=>"฿"+n.toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2});
+setInterval(()=>{const t=performance.now(),dt=(t-last)/1000;last=t;
+  total+=RATE*(on?0.7:1)*dt;if(on)saved+=RATE*0.3*dt;
+  $("bin").textContent=money(total);
+  $("saved").textContent=on?"ประหยัดได้แล้ว "+money(saved):"";},reduce?1000:100);
+$("tog").onclick=e=>{on=!on;e.target.setAttribute("aria-pressed",on);e.target.textContent=on?"ปิด FreshEye":"เปิด FreshEye"};
+const sum=waste.reduce((a,b)=>a+b[1],0),mx=waste[0][1];
+$("bars").innerHTML=waste.map(([n,v])=>`<div class="bar"><div class="bt"><span>${n}</span><span><b>฿${fmt(v)}</b> (${Math.round(v/sum*100)}%)</span></div><div class="track"><div class="fill" style="width:${v/mx*100}%"></div></div></div>`).join("");
+$("fm").innerHTML=Object.keys(menus).map(m=>`<option>${m}</option>`).join("");
+function forecast(){const m=menus[$("fm").value],n=Math.round(m.base*$("fd").value*$("fr").value*$("fh").value);
+  const kg=n*m.g*1.1/1000;
+  $("fo").innerHTML=`ประเมินว่าจะขายได้ <span class="big">${n} จาน</span><br>ควรสั่ง <b>${m.ing} ประมาณ ${kg.toFixed(1)} กก.</b> (เผื่อ 10%)`}
+["fm","fd","fr","fh"].forEach(i=>$(i).onchange=forecast);forecast();
+$("ri").innerHTML=Object.keys(rescue).map(m=>`<option>${m}</option>`).join("");
+function rs(){const ing=$("ri").value,q=+$("rq").value||0,c=+$("rc").value||0,d=+$("rd").value||0;
+  const [name,price]=rescue[ing][0];
+  const tier=d<=0?.4:d==1?.3:d==2?.2:.1;
+  const cost=price*.35,maxD=1-(cost*1.1)/price,disc=Math.min(tier,maxD);
+  const np=Math.round(price*(1-disc)/5)*5;
+  const risk=d<=1?["เสี่ยงสูง","rd"]:d<=3?["เฝ้าระวัง","y"]:["ปลอดภัย","g"];
+  $("ro").innerHTML=`<span class="chip ${risk[1]}">${risk[0]}</span> ถ้าไม่ขาย เสียเงินสูงสุด <b>฿${fmt(q*c)}</b><br>เมนูแนะนำ: <b>${name}</b> ปกติ ฿${price} → โปรแรง <span class="big">฿${np}</span> (ลด ${Math.round(disc*100)}%)<br>เมนูสำรอง: ${rescue[ing][1][0]}<div class="note">ราคาโปรยังสูงกว่าต้นทุนอาหารของเมนู ไม่ขายขาดทุน</div>`;
+  $("rt").value=`🌿 โปรระบายของสดวันนี้!\n${name} จาก ฿${price} เหลือเพียง ฿${np}\n${ing}สดใหม่ เหลือจำนวนจำกัด ขายหมดแล้วหมดเลย\nสั่งได้เลยทางไลน์ หรือแวะที่ร้าน`}
+["ri","rq","rc","rd"].forEach(i=>$(i).oninput=rs);rs();
+$("cp").onclick=async e=>{try{await navigator.clipboard.writeText($("rt").value);e.target.textContent="คัดลอกแล้ว"}catch(x){$("rt").select();e.target.textContent="เลือกข้อความแล้ว กดคัดลอกเอง"}};
+</script>
+</body>
+</html>
